@@ -1,0 +1,21 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync(process.argv[2],'utf8');
+const app={innerHTML:'',addEventListener(){}};
+vm.runInNewContext(html.split('<script>')[1].split('</script>')[0]+`
+const issue={kind:'Maintenance',notes:'<broken>',blocks:true};
+assert.match(app.innerHTML,/Report issue/);
+action('reportRoomIssue',issue); assert.equal(roomAvailable(room('101')),false); assert.match(app.innerHTML,/&lt;broken&gt;/);
+action('assign'); assert.equal(room('101').occupant,undefined);
+action('assignRoomIssue','1'); assert.equal(s.roomIssues[0].assignee,'Facilities');
+action('resolveRoomIssue','1'); action('assign'); assert.equal(room('101').occupant,'alex');
+action('room','101'); action('reportRoomIssue',issue); assert.equal(room('101').occupant,'alex');
+action('checkout'); action('clean'); action('advance','120'); assert.equal(roomAvailable(room('101')),false);
+action('resolveRoomIssue','2'); assert.equal(roomAvailable(room('101')),true);
+action('waitlistScenario'); action('tab','Operations'); action('clean'); action('offer'); assert.equal(s.offer.room,'101');
+action('reportRoomIssue',issue); assert.equal(s.offer,null); assert.equal(s.queue[0],'alex');
+action('offer'); assert.equal(s.offer,null); action('resolveRoomIssue','1'); action('offer'); action('verbal'); action('claim');
+assert.equal(room('101').occupant,'alex');
+action('memberScenario'); action('selfCheckin'); assert.equal(member('sam').in,true);
+action('role','staff'); action('tab','Members'); action('admitIdentifier','DEMO-ID-006'); assert.match(s.msg,/Duplicate/);
+`,{document:{getElementById:()=>app},assert});
+console.log('Maintenance, allocation, waitlist, turnaround and member checks passed');

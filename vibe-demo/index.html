@@ -19,7 +19,17 @@
     <button data-a="role" data-v="admin">Explore Admin console</button>
   </div>
 </details>
-<div id="app"></div></main><script>
+<div id="app"></div>
+<details class="card" id="demo-usage">
+  <summary>Demo usage tracking</summary>
+  <p>Opt in to count demo actions, their order, and swipe directions. The report stays in this browser until you export it. Form values and touch coordinates are excluded.</p>
+  <p role="status">Tracking off · 0 actions</p>
+  <div class="actions">
+    <button type="button" id="usage-toggle" aria-pressed="false">Start tracking</button>
+    <button type="button" id="usage-download">Export report</button>
+    <button type="button" id="usage-clear">Clear report</button>
+  </div>
+</details></main><script>
 'use strict';
 const initial=()=>({role:'staff',tab:'Operations',minute:0,selected:'101',member:'alex',portal:'alex',duration:240,impersonating:false,adminMember:'alex',sponsor:'taylor',msg:'Welcome. Assign rooms 101, 104 and 106 to three different checked-in synthetic members. The demo advances to the next eligible member and room.',error:false,members:[{id:'alex',name:'Alex Synthetic',tier:'The Works',ban:false,in:true},{id:'casey',name:'Casey Synthetic',tier:'Exclusive VIP',ban:false,in:true},{id:'morgan',name:'Morgan Synthetic',tier:'VIP',ban:false,in:true},{id:'jordan',name:'Jordan Synthetic',tier:'GP',ban:true,in:false},{id:'taylor',name:'Taylor Synthetic',tier:'Lifetime',ban:false,in:true},{id:'sam',name:'Sam Synthetic',tier:'Employees',ban:false,in:false},{id:'riley',name:'Riley Synthetic',tier:'GP',ban:false,in:false}],terms:{alex:{state:'active',end:43200,history:[{at:0,label:'Existing synthetic term'}]},casey:{state:'active',end:43200,history:[{at:0,label:'Existing synthetic term'}]},morgan:{state:'active',end:43200,history:[{at:0,label:'Existing synthetic term'}]},jordan:{state:'active',end:43200,history:[{at:0,label:'Existing synthetic term'}]},taylor:{state:'active',end:43200,verifiedYears:6,voucher:true,history:[{at:0,label:'Existing verified synthetic term'}]},sam:{state:'active',end:43200,history:[{at:0,label:'Existing synthetic term'}]},riley:{state:'pending',end:0,history:[{at:0,label:'Pending admission review'}]}},roomIssues:[],sponsorships:[],perks:[],visits:['alex','casey','morgan','taylor'].map(id=>({id,arrived:0,method:'Staff check-in',departed:null})),rooms:[{id:'101',status:'available'},{id:'102',status:'occupied',occupant:'morgan',until:15},{id:'103',status:'cleaning'},{id:'104',status:'available'},{id:'105',status:'cleaning'},{id:'106',status:'available'}],queue:[],offer:null,logs:[{t:0,text:'Synthetic venue session initialized'},{t:0,text:'Morgan admitted · Room 102'}]});let s=initial();const app=document.getElementById('app'),member=id=>s.members.find(m=>m.id===id),room=id=>s.rooms.find(r=>r.id===id),name=id=>member(id)?.name||'—',time=n=>{let t=1200+n;return String(Math.floor(t/60)%24).padStart(2,'0')+':'+String(t%60).padStart(2,'0')},log=text=>s.logs.unshift({t:s.minute,text}),say=(msg,error=false)=>{s.msg=msg;s.error=error},labels={available:'Available',occupied:'Occupied',cleaning:'Needs cleaning',held:'Offer held',turnaround:'Turnaround'};
 function recordArrival(m,method){
@@ -166,4 +176,4 @@ app.addEventListener('click',e=>{let x=e.target.closest('button[data-a]');if(x&&
   app.querySelector('[role="status"]').focus();
 });
 app.addEventListener('change',e=>{if(['member','portal','duration','adminMember','tierChange','sponsorSelect'].includes(e.target.id))action(e.target.id,e.target.value)});render();
-</script></body></html>
+</script><script defer src="usage-tracker.js"></script></body></html>

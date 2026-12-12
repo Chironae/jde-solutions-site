@@ -77,9 +77,13 @@ body[data-layout="touch"] .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
  body[data-layout="nightlife"] .rooms{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
 @media(max-width:480px){header{padding:16px;gap:10px}.layout-picker{flex:1 1 100%;max-width:none;margin-left:0}header>div:nth-child(2){flex:1 1 160px}body[data-layout="hospitality"] .card,body[data-layout="hospitality"] .stat{padding:14px}}
+.demo-guide:not([open]){padding:0;margin:0 0 10px;border-left-width:1px;background:transparent}
+body[data-layout]:not([data-layout="signature"]) .demo-guide:not([open]){background:transparent;border-color:var(--border)}
+.demo-guide:not([open]) summary{padding:12px 14px;font-size:14px;font-weight:600;line-height:20px;min-height:44px}
+.demo-guide[open] summary{margin-bottom:10px}
 </style></head><body data-layout="signature"><header><div class="logo">V</div><div><h1>THE VIBE</h1><small>VENUE MEMBERSHIP &amp; OPERATIONS</small></div><div class="layout-picker"><label for="layout-select">Choose your layout</label><select id="layout-select"><option value="signature">Signature · Classic dark</option><option value="hospitality">Hospitality · Warm and airy</option><option value="industrial">Operations · Industrial dashboard</option><option value="nightlife">After Dark · Nightlife lounge</option><option value="touch">Touch · Large controls</option></select></div></header><main>
-<details class="demo-guide" id="demo-guide" open>
-  <summary>Explore The Vibe</summary>
+<details class="demo-guide" id="demo-guide">
+  <summary>How to use this demo</summary>
   <p>Choose an activity below to experience a typical day at a venue. All people and records are fictional. Change the layout at the top to explore different looks without losing your place. Use the time controls to see what happens as time passes.</p>
   <div class="actions">
     <button class="primary" data-a="memberScenario">Check in as a member</button>
@@ -230,6 +234,7 @@ document.getElementById('demo-guide').addEventListener('click',e=>{
   const button=e.target.closest('button[data-a]');
   if(!button)return;
   action(button.dataset.a,button.dataset.v);
+  document.getElementById('demo-guide').open=false;
   app.querySelector('[role="status"]').focus();
 });
 app.addEventListener('click',e=>{let x=e.target.closest('button[data-a]');if(x&&!x.disabled)action(x.dataset.a,x.dataset.v)});app.addEventListener('submit',e=>{

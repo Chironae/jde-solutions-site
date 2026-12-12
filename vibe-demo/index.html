@@ -81,9 +81,29 @@ body[data-layout="touch"] .rooms{grid-template-columns:repeat(2,minmax(0,1fr))}
 body[data-layout]:not([data-layout="signature"]) .demo-guide:not([open]){background:transparent;border-color:var(--border)}
 .demo-guide:not([open]) summary{padding:12px 14px;font-size:14px;font-weight:600;line-height:20px;min-height:44px}
 .demo-guide[open] summary{margin-bottom:10px}
-</style></head><body data-layout="signature"><header><div class="logo">V</div><div><h1>THE VIBE</h1><small>VENUE MEMBERSHIP &amp; OPERATIONS</small></div><div class="layout-picker"><label for="layout-select">Choose your layout</label><select id="layout-select"><option value="signature">Signature · Classic dark</option><option value="hospitality">Hospitality · Warm and airy</option><option value="industrial">Operations · Industrial dashboard</option><option value="nightlife">After Dark · Nightlife lounge</option><option value="touch">Touch · Large controls</option></select></div></header><main>
+.demo-guide:not([open])>.guide-body{display:none!important}
+.demo-guide[open]>.guide-body{display:block}
+.guide-toggle-label{float:right;font-size:12px;font-weight:500;opacity:.85}
+.demo-guide:not([open]) .guide-toggle-label::after{content:"Show"}
+.demo-guide[open] .guide-toggle-label::after{content:"Hide"}
+.layout-picker{padding:10px 12px;border:1px solid #676b75;border-radius:12px;background:#1c1e24;max-width:320px;flex:0 1 300px}
+.layout-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.layout-picker label{font-size:13px;letter-spacing:.02em}
+.layout-picker select{font-weight:600;margin:6px 0 4px}
+.layout-picker>small{display:block;font-size:11px;line-height:1.4}
+.layout-swatches{display:flex;gap:4px;align-items:center}
+.layout-swatches i{display:block;width:12px;height:12px;border-radius:50%;border:1px solid #8b8e98;background:#d5d8df}
+.layout-swatches i:nth-child(2){background:#97e5ce}
+.layout-swatches i:nth-child(3){background:#c5b4ff}
+body[data-layout]:not([data-layout="signature"]) .layout-picker{background:var(--surface);border-color:var(--border)}
+body[data-layout]:not([data-layout="signature"]) .layout-swatches i:first-child{background:var(--accent);border-color:var(--border)}
+body[data-layout]:not([data-layout="signature"]) .layout-swatches i:nth-child(2){background:var(--green-bg);border-color:var(--green-border)}
+body[data-layout]:not([data-layout="signature"]) .layout-swatches i:nth-child(3){background:var(--purple-bg);border-color:var(--purple-border)}
+@media(max-width:600px){.layout-picker{flex:1 1 100%;max-width:none;margin-left:0}}
+</style></head><body data-layout="signature"><header><div class="logo">V</div><div><h1>THE VIBE</h1><small>VENUE MEMBERSHIP &amp; OPERATIONS</small></div><div class="layout-picker"><div class="layout-heading"><label for="layout-select">Explore 5 visual styles</label><span class="layout-swatches" aria-hidden="true"><i></i><i></i><i></i></span></div><select id="layout-select"><option value="signature">Signature · Classic dark</option><option value="hospitality">Hospitality · Warm and airy</option><option value="industrial">Operations · Industrial dashboard</option><option value="nightlife">After Dark · Nightlife lounge</option><option value="touch">Touch · Large controls</option></select><small id="layout-description" aria-live="polite">Black, silver and a classic venue dashboard.</small></div></header><main>
 <details class="demo-guide" id="demo-guide">
-  <summary>How to use this demo</summary>
+  <summary>How to use this demo <span class="guide-toggle-label" aria-hidden="true"></span></summary>
+  <div class="guide-body">
   <p>Choose an activity below to experience a typical day at a venue. All people and records are fictional. Change the layout at the top to explore different looks without losing your place. Use the time controls to see what happens as time passes.</p>
   <div class="actions">
     <button class="primary" data-a="memberScenario">Check in as a member</button>
@@ -98,6 +118,7 @@ body[data-layout]:not([data-layout="signature"]) .demo-guide:not([open]){backgro
     <li><strong>Monitor overdue rooms:</strong> Select <strong>Reset demo</strong>, open Room 102 and advance the clock by 15 minutes. Watch its status change to Overtime. Extend the rental or check the member out.</li>
     <li><strong>Manage memberships:</strong> Select <strong>Manage memberships</strong> above. Open <strong>Members</strong> to review a member's record or explore the other management options.</li>
   </ol>
+  </div>
 </details>
 <div id="app"></div></main><script>
 'use strict';
@@ -228,8 +249,14 @@ else if(s.tab==='Waitlist')content=identity+waiting+notices;
 else content=identity+membership+rental+`<div class="card"><h2>Member services</h2><div class="actions">${b('tab','My membership','My membership')}${b('tab','Check in','Check in')}${b('tab','My rental','My rental')}${b('tab','Private notices','Private notices')}${b('tab','Waitlist','Waitlist')}${b('tab','My history','My history')}</div></div>`+notices;
 }
 app.innerHTML=`<div class="bar"><small class="available">● INTERACTIVE DEMO</small><span class="clock">${time(s.minute)} · Demo clock</span></div><nav class="role-nav" aria-label="Console">${b('role','Staff console','staff',staff?'primary':'')}${b('role','Member console','member',s.role==='member'?'primary':'')}${b('role','Admin console','admin',admin?'primary':'')}</nav><nav class="tabs" aria-label="Sections">${tabs.map(t=>b('tab',t,t,s.tab===t?'active':'')).join('')}</nav><p role="status" tabindex="-1" class="message ${s.error?'error':''}">${s.msg}</p><div class="workspace">${content}</div><div class="card demo-controls"><small>DEMO TIME AND RESET</small><div class="actions">${b('advance','+ 1 min','1')}${b('advance','+ 5 min','5')}${b('advance','+ 15 min','15')}${b('advance','+ 2 hours','120')}${b('reset','Reset demo')}${b('waitlistScenario','Try waitlist')}${b('tierScenario','Try priority waitlist')}</div></div><footer>THE VIBE · JDE Solutions, LLC<br>Interactive example with fictional records. No real venue activity or external services. Changes reset when the page reloads.</footer>`}
+const demoGuide=document.getElementById('demo-guide');
+const collapseGuide=()=>{demoGuide.open=false;};
+collapseGuide();
+window.addEventListener('pageshow',collapseGuide);
 const layoutSelect=document.getElementById('layout-select');
-layoutSelect.addEventListener('change',()=>{if(['signature','hospitality','industrial','nightlife','touch'].includes(layoutSelect.value)){document.body.dataset.layout=layoutSelect.value;document.querySelector('meta[name="theme-color"]').content=({signature:'#111216',hospitality:'#f4f2ee',industrial:'#151b21',nightlife:'#141019',touch:'#edf1f6'})[layoutSelect.value]}});
+const layoutDescriptions={signature:'Black, silver and a classic venue dashboard.',hospitality:'Light surfaces and generous spacing.',industrial:'Compact control center with desktop side navigation.',nightlife:'Dark lounge tones with refined violet accents.',touch:'Large buttons and easy-to-read controls.'};
+function describeLayout(){document.getElementById('layout-description').textContent=layoutDescriptions[layoutSelect.value]||layoutDescriptions.signature;}
+layoutSelect.addEventListener('change',()=>{if(['signature','hospitality','industrial','nightlife','touch'].includes(layoutSelect.value)){document.body.dataset.layout=layoutSelect.value;describeLayout();document.querySelector('meta[name="theme-color"]').content=({signature:'#111216',hospitality:'#f4f2ee',industrial:'#151b21',nightlife:'#141019',touch:'#edf1f6'})[layoutSelect.value]}});
 document.getElementById('demo-guide').addEventListener('click',e=>{
   const button=e.target.closest('button[data-a]');
   if(!button)return;

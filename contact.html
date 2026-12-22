@@ -4,119 +4,111 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Contact | JDE Solutions, LLC</title>
-  <meta name="description" content="Start a fixed-scope assessment with JDE Solutions." />
+  <meta name="description" content="Contact JDE Solutions for consulting assessments, software product inquiries, implementation and ongoing maintenance." />
   <link rel="stylesheet" href="/assets/style.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="container nav">
-    <div class="brand">
-      <div>JDE Solutions, LLC</div>
-      <div class="badge">Contact</div>
-    </div>
-    <nav class="navlinks">
+    <a href="index.html" class="brand"><span class="name">JDE Solutions, LLC</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="services.html">Services</a>
+      <a href="products.html">Products</a>
       <a href="how-we-work.html">How We Work</a>
       <a href="about.html">About</a>
-      <a class="active" href="contact.html">Contact</a>
+      <a class="active" aria-current="page" href="contact.html">Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
   <section class="hero">
-    <div class="kicker">This form is designed to filter noise.</div>
-    <h1>Start an assessment</h1>
-    <p class="lede">
-      We do not provide unpaid diagnostics or informal reviews. If you have a real problem and budget for an assessment, submit details below.
-    </p>
+    <h1>Let's discuss your project</h1>
+    <p class="lede">Tell us what you need and where you are in the process. Initial inquiries establish fit; technical assessments, diagnostics and professional services are paid engagements.</p>
   </section>
-
   <section class="section">
-    <div class="twocol">
+    <div class="twocol contact-grid">
       <div class="panel">
-        <h3>Contact form</h3>
-
+        <h2>Project inquiry</h2>
         <form action="https://formspree.io/f/xbddjaaa" method="POST">
           <div>
             <label for="name">Name</label>
-            <input id="name" name="name" type="text" required />
+            <input id="name" name="name" type="text" autocomplete="name" required />
           </div>
-
           <div>
             <label for="email">Email</label>
-            <input id="email" name="email" type="email" required />
+            <input id="email" name="email" type="email" autocomplete="email" required />
           </div>
-
           <div>
             <label for="org">Organization</label>
-            <input id="org" name="organization" type="text" required />
+            <input id="org" name="organization" type="text" autocomplete="organization" required />
           </div>
-
           <div>
-            <label for="service">Which service best fits?</label>
+            <label for="service">What are you interested in?</label>
             <select id="service" name="service" required>
               <option value="" selected disabled>Select one</option>
-              <option>Infrastructure & Security Stabilization</option>
-              <option>Operational Automation & Reporting Cleanup</option>
-              <option>Legacy System Triage & Modernization Planning</option>
+              <option>Infrastructure &amp; Security Stabilization</option>
+              <option>Operational Automation &amp; Reporting Cleanup</option>
+              <option>Legacy System Triage &amp; Modernization Planning</option>
+              <option value="The Vibe — Product or pilot inquiry">The Vibe — Product or pilot inquiry</option>
+              <option>Software licensing or product inquiry</option>
+              <option>Implementation &amp; integration</option>
+              <option>Maintenance &amp; support</option>
               <option>Not sure</option>
             </select>
           </div>
-
           <div>
-            <label for="problem">What problem are you trying to solve?</label>
+            <label for="problem">What outcome are you looking for?</label>
             <textarea id="problem" name="problem" required></textarea>
           </div>
-
           <div>
-            <label for="symptoms">What feels broken, risky, or manual today?</label>
-            <textarea id="symptoms" name="symptoms" required></textarea>
+            <label for="symptoms">Current systems, constraints or requirements (optional)</label>
+            <textarea id="symptoms" name="symptoms"></textarea>
           </div>
-
           <div>
-            <label for="budget">Do you have budget allocated for assessment work?</label>
+            <label for="budget">Project budget</label>
             <select id="budget" name="budget" required>
               <option value="" selected disabled>Select one</option>
-              <option>Yes</option>
-              <option>No</option>
-              <option>Not yet, but we can allocate</option>
+              <option>Budget allocated</option>
+              <option>Budget planning in progress</option>
+              <option>Need a proposal to allocate budget</option>
+              <option>Product inquiry only</option>
             </select>
           </div>
-
-          <button class="btn primary" type="submit">Submit</button>
-          <div class="small">You should receive a reply within 2 business days if this fits our engagement model.</div>
+          <p class="small">Please do not submit passwords, sensitive personal records or confidential customer data.</p>
+          <button class="btn primary" type="submit">Submit inquiry</button>
+          <p class="small">You should receive a reply within 2 business days if this fits our engagement model.</p>
         </form>
-
       </div>
-
       <div class="panel">
-        <h3>Fixed fees</h3>
-        <p><strong>Infrastructure & Security Stabilization:</strong> $4,500</p>
-        <p><strong>Automation & Reporting Cleanup:</strong> $7,500</p>
-        <p><strong>Legacy Triage & Modernization Planning:</strong> $12,000</p>
-
-        <div class="callout">
-          <strong>Boundary:</strong> If you want a “quick look,” that is an assessment.
-        </div>
-
-        <p class="small">
-          If your team is in crisis mode or needs immediate triage, mention it in the problem description. Otherwise, we operate on a structured assessment timeline.
-        </p>
+        <h2>Engagement starting points</h2>
+        <h3>Fixed-scope assessments</h3>
+        <p>Infrastructure &amp; Security Stabilization: <strong>$4,500</strong></p>
+        <p>Operational Automation &amp; Reporting Cleanup: <strong>$7,500</strong></p>
+        <p>Legacy System Triage &amp; Modernization Planning: <strong>$12,000</strong></p>
+        <div class="hr"></div>
+        <h3>Software, implementation and support</h3>
+        <p>Individually scoped and quoted based on the product, environment, functionality and service requirements.</p>
+        <a class="btn" href="products.html">Learn about The Vibe</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="container">
-    © <span id="y"></span> JDE Solutions, LLC. All rights reserved.
+  <div class="container footer-row">
+    <span>© <span id="y"></span> JDE Solutions, LLC. All rights reserved.</span>
+    <a href="contact.html">Contact us</a>
   </div>
 </footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
+  if (new URLSearchParams(window.location.search).get('interest') === 'vibe') {
+    document.getElementById('service').value = 'The Vibe — Product or pilot inquiry';
+  }
 </script>
 </body>
 </html>

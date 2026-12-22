@@ -34,10 +34,11 @@
 
 /* ------------- Reset / base ------------- */
 *{ box-sizing:border-box; }
-html,body{ height:100%; }
+html,body{ min-height:100%; }
 body{
   margin:0;
   font-family: var(--font);
+  font-size:16px;
   color: var(--text);
   background: var(--bg);
   line-height:1.55;
@@ -113,6 +114,7 @@ header .container{
   align-items:center;
   gap: 12px;
   min-width: 0;
+  color: var(--text);
 }
 .brand img{
   width: 34px;
@@ -148,10 +150,10 @@ header .container{
 
 /* ------------- Hero ------------- */
 .hero{
-  padding: 18px 0 10px;
+  padding: 28px 0 18px;
 }
 .hero .kicker,
-.hero p:first-of-type{
+.product-feature .kicker{
   font-size: 14px;
   font-weight: 400;
   letter-spacing: normal;
@@ -160,10 +162,6 @@ header .container{
   margin: 0 0 8px;
   padding: 0;
   border: none;
-}
-.hero p:first-of-type::before,
-.hero p:first-of-type::after{
-  content: none !important;
 }
 
 /* Approved hero headline */
@@ -187,12 +185,12 @@ header .container{
 }
 
 /* Hero actions */
-.hero .actions{
+.ctarow{
   display:flex;
   gap: 10px;
   flex-wrap: wrap;
   align-items:center;
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
 /* ------------- Cards / sections ------------- */
@@ -200,7 +198,8 @@ header .container{
   padding: 18px 0;
 }
 .section h2{
-  font-size: 18px;
+  font-size: 20px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   margin: 0 0 12px;
   color: rgba(243,245,247,.92);
@@ -229,17 +228,51 @@ header .container{
 }
 .card h3{
   margin: 0 0 8px;
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 .card p{
   margin: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
+/* ------------- Supporting layouts ------------- */
+a.card{ display:block; transition:border-color .15s ease; }
+a.card:hover{ border-color:var(--accent); color:var(--text); }
+a.card:hover h3{ color:var(--accent); }
+.panel{
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--panel2);
+}
+.panel h3{ margin:0 0 8px; font-size:17px; font-weight:600; }
+.panel p{ margin:0 0 12px; color:var(--muted); }
+.twocol{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.contact-grid{ grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); }
+.product-feature{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:20px;
+  align-items:center;
+  padding:22px;
+  border:1px solid rgba(125,211,252,.28);
+  border-radius:var(--radius);
+  background:linear-gradient(120deg,rgba(125,211,252,.09),rgba(255,176,0,.035)),var(--panel);
+}
+.product-feature h2{ font-size:28px; margin:0 0 8px; font-weight:520; }
+.product-feature p{ margin:0 0 10px; color:var(--muted); }
+.list{ padding-left:1.25em; color:var(--muted); }
+.list li+li{ margin-top:7px; }
+.small{ font-size:14px; line-height:1.6; color:var(--muted2); }
+.skip-link{ position:absolute; top:-100px; left:12px; padding:10px; background:var(--panel); color:var(--text); z-index:100; }
+.skip-link:focus{ top:12px; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+section[id]{ scroll-margin-top:120px; }
 /* ------------- Callouts ------------- */
 .callout{
   background:
@@ -293,11 +326,14 @@ form{
   gap: 10px;
 }
 label{
-  font-size: 13px;
+  display:block;
+  margin-bottom:4px;
+  font-size: 14px;
   color: var(--muted2);
 }
 input, textarea, select{
   width: 100%;
+  font:inherit;
   padding: 10px 12px;
   border-radius: 14px;
   border: 1px solid rgba(243,245,247,.14);
@@ -323,6 +359,8 @@ footer{
   font-size: 13px;
 }
 
+ .footer-row{ display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; }
+
 /* ------------- Utilities ------------- */
 .hr{
   height: 1px;
@@ -342,13 +380,19 @@ footer{
 }
 
 /* ------------- Responsive ------------- */
-@media (max-width: 960px){
-  .grid.cols-3{ grid-template-columns: 1fr; }
-  .grid.cols-2{ grid-template-columns: 1fr; }
-  header .container{ padding: 12px var(--pad); }
+@media (max-width: 760px){
+  header .container{ padding: 12px var(--pad); align-items:flex-start; flex-direction:column; gap:8px; }
+  .navlinks{ justify-content:flex-start; gap:3px; }
+  .navlinks a{ padding:7px 9px; }
+  .grid.cols-3,.grid.cols-2,.twocol,.contact-grid,.product-feature{ grid-template-columns:1fr; }
+  section[id]{ scroll-margin-top:155px; }
 }
-
 @media (max-width: 520px){
-  .navlinks a{ padding: 7px 9px; }
-  .card{ padding: 14px 14px; }
+  header{ position:static; }
+  section[id]{ scroll-margin-top:12px; }
+  .card{ padding:14px; }
+  .hero h1{ line-height:1.12; }
+}
+@media (prefers-reduced-motion: reduce){
+  a.card{ transition:none; }
 }

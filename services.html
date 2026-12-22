@@ -4,19 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Services | JDE Solutions, LLC</title>
-  <meta name="description" content="Three fixed-scope consulting offerings: stabilization, automation/reporting cleanup, and legacy modernization planning." />
+  <meta name="description" content="Fixed-scope consulting assessments, technical implementation, integration and separately agreed ongoing maintenance." />
   <link rel="stylesheet" href="/assets/style.css" />
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header>
   <div class="container nav">
-    <div class="brand">
-      <div>JDE Solutions, LLC</div>
-      <div class="badge">Services</div>
-    </div>
-    <nav class="navlinks">
+    <a href="index.html" class="brand"><span class="name">JDE Solutions, LLC</span></a>
+    <nav class="navlinks" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a class="active" href="services.html">Services</a>
+      <a class="active" aria-current="page" href="services.html">Services</a>
+      <a href="products.html">Products</a>
       <a href="how-we-work.html">How We Work</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
@@ -24,14 +23,20 @@
   </div>
 </header>
 
-<main class="container">
+<main class="container" id="main">
   <section class="hero">
-    <div class="kicker">Three offerings. Fixed scope. Fixed fees.</div>
     <h1>Services</h1>
-    <p class="lede">
-      Each engagement is designed to turn uncertainty into an actionable plan with clear deliverables.
-      No open-ended consulting. No unpaid diagnostics.
-    </p>
+    <p class="lede">Start with a defined assessment when the problem is unclear, or bring an established scope for implementation, integration or maintenance. Every engagement has clear deliverables, responsibilities and commercial terms.</p>
+    <div class="ctarow">
+      <a class="btn" href="#consulting">Consulting</a>
+      <a class="btn" href="#implementation">Implementation</a>
+      <a class="btn" href="#maintenance">Maintenance &amp; support</a>
+    </div>
+  </section>
+
+  <section class="section" id="consulting">
+    <h2>Fixed-scope consulting assessments</h2>
+    <p>Three established assessment offerings for organizations that need to understand what is happening before investing in a solution.</p>
   </section>
 
   <section id="stabilization" class="section">
@@ -103,27 +108,49 @@
     </p>
   </section>
 
+  <section id="implementation" class="section">
+    <h2>Implementation &amp; integration</h2>
+    <p>Where the requirements and technical approach are established, we can quote the work required to put a plan into operation.</p>
+    <ul class="list">
+      <li>Software deployment, configuration and agreed integrations</li>
+      <li>Infrastructure modernization and workflow implementation</li>
+      <li>Testing, migration planning and documented handover</li>
+      <li>Custom development against a separately approved scope</li>
+    </ul>
+    <div class="callout"><strong>Engagement:</strong> individually quoted scope, milestones, acceptance criteria and required resources.</div>
+  </section>
+
+  <section id="maintenance" class="section">
+    <h2>Maintenance &amp; technical support</h2>
+    <p>After implementation, ongoing stewardship can be arranged separately to maintain the agreed systems and reduce avoidable operational risk.</p>
+    <ul class="list">
+      <li>Software and security updates within an agreed scope</li>
+      <li>Scheduled maintenance and technical troubleshooting</li>
+      <li>Documentation upkeep and agreed configuration support</li>
+    </ul>
+    <div class="callout"><strong>Engagement:</strong> separately agreed coverage, capacity and response expectations. New projects and substantial enhancements are scoped independently.</div>
+  </section>
+
   <section class="section">
-    <h2>Next step</h2>
-    <div class="callout">
-      <strong>We do not offer unpaid reviews or exploratory consulting.</strong>
-      If the work matters, it starts as a paid assessment.
-    </div>
+    <h2>Find the right starting point</h2>
+    <p>Initial inquiries establish fit. Technical investigations, diagnostics and advisory work are paid engagements.</p>
     <div class="ctarow">
-      <a class="btn primary" href="contact.html">Start an Assessment</a>
-      <a class="btn" href="how-we-work.html">Read How We Work</a>
+      <a class="btn primary" href="contact.html">Discuss your project</a>
+      <a class="btn" href="how-we-work.html">How we work</a>
     </div>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="container">
-    © <span id="y"></span> JDE Solutions, LLC. All rights reserved.
+  <div class="container footer-row">
+    <span>© <span id="y"></span> JDE Solutions, LLC. All rights reserved.</span>
+    <a href="contact.html">Contact us</a>
   </div>
 </footer>
 
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();
+
 </script>
 </body>
 </html>
